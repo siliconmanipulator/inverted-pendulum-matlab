@@ -1,0 +1,5 @@
+*.log
+*.asv
+slprj/
+*.slxc
+.DS_Store
