@@ -4,15 +4,15 @@
 
 A cart carries an inverted pendulum that starts slightly to the right of its upright position. A horizontal force applied to the cart must bring the pendulum back to vertical. The controller receives the pendulum angle and angular velocity:
 
-$$
+```math
 u=K_p\theta+K_d\dot\theta.
-$$
+```
 
 The required angle response is
 
-$$
+```math
 \theta(t)\to0,\qquad\dot\theta(t)\to0.
-$$
+```
 
 Cart position and velocity are absent from this feedback law. We will calculate their response as well, because a balanced pendulum can remain on a moving cart.
 
@@ -45,26 +45,26 @@ We use a ground-fixed inertial frame. Horizontal displacement is positive to the
 
 An overdot denotes differentiation with respect to time:
 
-$$
+```math
 \dot x=\frac{dx}{dt},\quad\ddot x=\frac{d^2x}{dt^2},\qquad
 \dot\theta=\frac{d\theta}{dt},\quad\ddot\theta=\frac{d^2\theta}{dt^2}.
-$$
+```
 
 The cart translates without rotating, so $\ddot\theta$ is the rod's angular acceleration relative to a fixed vertical direction. The upright position is $\theta=0$; the downward position is $\theta=\pi$.
 
 The numerical values are
 
-$$
+```math
 M=1\ \mathrm{kg},\quad m=0.2\ \mathrm{kg},\quad
 L=0.5\ \mathrm m,\quad g=9.81\ \mathrm{m/s^2}.
-$$
+```
 
 Both the uncontrolled and controlled cases start from
 
-$$
+```math
 x(0)=0,\quad\dot x(0)=0,\quad
 \theta(0)=0.05\ \mathrm{rad},\quad\dot\theta(0)=0.
-$$
+```
 
 The initial angle is approximately $2.86^\circ$. All calculations use radians; degrees are used only for display.
 
@@ -80,21 +80,23 @@ The massless rod transmits the pivot force to the bob, so the same H and V appea
 
 The rod exerts force components $H$ to the right and $V$ upward on the bob. Gravity contributes $mg$ downward. Its net force vector is therefore
 
-$$
+```math
 \mathbf F_b=\begin{bmatrix}H\\V-mg\end{bmatrix}.
-$$
+```
 
 $H$ and $V$ are components of one rod force. The massless rod has no applied couple and carries forces at its two ends, so its force acts along the rod. If $R$ is the signed axial force,
 
-$$
+```math
 H=R\sin\theta,\qquad V=R\cos\theta.
-$$
+```
 
 It follows that
 
-$$
-H\cos\theta-V\sin\theta=0.\tag{1}
-$$
+Equation (1)
+
+```math
+H\cos\theta-V\sin\theta=0.
+```
 
 The rod force has zero component perpendicular to the rod. A negative value of $H$, $V$ or $R$ means that the actual force is opposite to the chosen positive direction. The model permits both tension and compression in the rigid rod.
 
@@ -102,15 +104,19 @@ The rod force has zero component perpendicular to the rod. A negative value of $
 
 The cart receives the applied force $u$ to the right and the pendulum reaction $-H$ horizontally. Newton's second law gives
 
-$$
-u-H=M\ddot x.\tag{2}
-$$
+Equation (2)
+
+```math
+u-H=M\ddot x.
+```
 
 Vertically, the track supports the cart weight and the rod reaction:
 
-$$
-N-Mg-V=0,\qquad N=Mg+V.\tag{3}
-$$
+Equation (3)
+
+```math
+N-Mg-V=0,\qquad N=Mg+V.
+```
 
 The cart has no vertical acceleration. Its normal reaction is generally different from $Mg$ because the pendulum also loads the cart. We do not need $N$ to calculate horizontal motion in this frictionless model.
 
@@ -118,40 +124,46 @@ The cart has no vertical acceleration. Its normal reaction is generally differen
 
 Choose the pivot height as the vertical reference. The moving pivot is at $(x,0)$. Geometry gives the bob position:
 
-$$
-x_b=x+L\sin\theta,\qquad y_b=L\cos\theta.\tag{4}
-$$
+Equation (4)
+
+```math
+x_b=x+L\sin\theta,\qquad y_b=L\cos\theta.
+```
 
 The horizontal position contains both cart translation and pendulum rotation. Differentiating once,
 
-$$
+```math
 \dot x_b=\dot x+L\cos\theta\,\dot\theta.
-$$
+```
 
 For the second derivative, apply the product rule:
 
-$$
+```math
 \frac{d}{dt}(\cos\theta\,\dot\theta)
 =-\sin\theta\,\dot\theta^2+\cos\theta\,\ddot\theta.
-$$
+```
 
 Thus,
 
-$$
+Equation (5)
+
+```math
 \ddot x_b=\ddot x+L\cos\theta\,\ddot\theta
--L\sin\theta\,\dot\theta^2.\tag{5}
-$$
+-L\sin\theta\,\dot\theta^2.
+```
 
 For vertical motion,
 
-$$
+```math
 \dot y_b=-L\sin\theta\,\dot\theta,
-$$
+```
 
-$$
+Equation (6)
+
+```math
 \ddot y_b=-L\sin\theta\,\ddot\theta
--L\cos\theta\,\dot\theta^2.\tag{6}
-$$
+-L\cos\theta\,\dot\theta^2.
+```
 
 The $\ddot\theta$ terms describe tangential acceleration from rotation. The $\dot\theta^2$ terms arise because the direction of the rotational velocity changes. Cart acceleration contributes separately through $\ddot x$.
 
@@ -159,17 +171,21 @@ The $\ddot\theta$ terms describe tangential acceleration from rotation. The $\do
 
 Horizontally, $H=m\ddot x_b$. Substituting equation (5),
 
-$$
+Equation (7)
+
+```math
 H=m\left(\ddot x+L\cos\theta\,\ddot\theta
--L\sin\theta\,\dot\theta^2\right).\tag{7}
-$$
+-L\sin\theta\,\dot\theta^2\right).
+```
 
 Vertically, $V-mg=m\ddot y_b$. Equation (6) gives
 
-$$
+Equation (8)
+
+```math
 V-mg=-mL\sin\theta\,\ddot\theta
--mL\cos\theta\,\dot\theta^2.\tag{8}
-$$
+-mL\cos\theta\,\dot\theta^2.
+```
 
 Equations (2), (7) and (8), together with the rod-force direction in equation (1), contain the complete planar dynamics. We next eliminate the internal forces $H$ and $V$.
 
@@ -177,17 +193,19 @@ Equations (2), (7) and (8), together with the rod-force direction in equation (1
 
 Substitute equation (7) into the cart equation (2):
 
-$$
+```math
 u-m\left(\ddot x+L\cos\theta\,\ddot\theta
 -L\sin\theta\,\dot\theta^2\right)=M\ddot x.
-$$
+```
 
 Expanding and collecting terms yields
 
-$$
+Equation (9)
+
+```math
 (M+m)\ddot x+mL\cos\theta\,\ddot\theta
--mL\sin\theta\,\dot\theta^2=u.\tag{9}
-$$
+-mL\sin\theta\,\dot\theta^2=u.
+```
 
 The interaction force $H$ cancels because it is internal to the complete cart and pendulum system.
 
@@ -195,31 +213,33 @@ The interaction force $H$ cancels because it is internal to the complete cart an
 
 Use the direction perpendicular to the rod and pointing toward increasing $\theta$. Its unit vector is
 
-$$
+```math
 \mathbf e_\theta=\begin{bmatrix}\cos\theta\\-\sin\theta\end{bmatrix}.
-$$
+```
 
 Project the bob's net force onto this direction:
 
-$$
+```math
 F_\theta=H\cos\theta-(V-mg)\sin\theta.
-$$
+```
 
 Equation (1) removes the rod force, leaving
 
-$$
-F_\theta=mg\sin\theta.\tag{10}
-$$
+Equation (10)
+
+```math
+F_\theta=mg\sin\theta.
+```
 
 Project the ground-frame acceleration onto the same direction:
 
-$$
+```math
 a_\theta=\ddot x_b\cos\theta-\ddot y_b\sin\theta.
-$$
+```
 
 Substituting equations (5) and (6),
 
-$$
+```math
 \begin{aligned}
 a_\theta={}&\ddot x\cos\theta
 +L\cos^2\theta\,\ddot\theta
@@ -227,19 +247,21 @@ a_\theta={}&\ddot x\cos\theta
 &+L\sin^2\theta\,\ddot\theta
 +L\sin\theta\cos\theta\,\dot\theta^2.
 \end{aligned}
-$$
+```
 
 The two $\dot\theta^2$ terms cancel. Since $\sin^2\theta+\cos^2\theta=1$,
 
-$$
+```math
 a_\theta=\ddot x\cos\theta+L\ddot\theta.
-$$
+```
 
 Applying $F_\theta=ma_\theta$ and cancelling $m$ gives
 
-$$
-\ddot x\cos\theta+L\ddot\theta=g\sin\theta.\tag{11}
-$$
+Equation (11)
+
+```math
+\ddot x\cos\theta+L\ddot\theta=g\sin\theta.
+```
 
 This projection uses acceleration measured in the ground-fixed frame. The $\ddot x\cos\theta$ term accounts for the moving pivot, so a separate pseudo force is unnecessary.
 
@@ -247,18 +269,20 @@ This projection uses acceleration measured in the ground-fixed frame. The $\ddot
 
 The two equations of motion are
 
-$$
+```math
 (M+m)\ddot x+mL\cos\theta\,\ddot\theta
 -mL\sin\theta\,\dot\theta^2=u,
-$$
+```
 
-$$
+```math
 \ddot x\cos\theta+L\ddot\theta=g\sin\theta.
-$$
+```
 
 For numerical integration, write them as simultaneous equations for the accelerations:
 
-$$
+Equation (12)
+
+```math
 \begin{bmatrix}
 M+m&mL\cos\theta\\
 \cos\theta&L
@@ -268,81 +292,93 @@ M+m&mL\cos\theta\\
 \begin{bmatrix}
 u+mL\sin\theta\,\dot\theta^2\\
 g\sin\theta
-\end{bmatrix}.\tag{12}
-$$
+\end{bmatrix}.
+```
 
 The second row has been divided by $mL$ compared with the usual symmetric mechanical mass-matrix form. Both forms describe the same equations. For positive $M$ and $L$, the determinant of the coefficient matrix is
 
-$$
+```math
 L(M+m\sin^2\theta)>0.
-$$
+```
 
 The accelerations are therefore uniquely defined for every angle in this ideal model.
 
 To obtain an explicit expression, solve equation (11) for $\ddot\theta$ and substitute into equation (9):
 
-$$
+```math
 (M+m)\ddot x+mg\sin\theta\cos\theta
 -m\ddot x\cos^2\theta-mL\sin\theta\,\dot\theta^2=u.
-$$
+```
 
 Using $M+m-m\cos^2\theta=M+m\sin^2\theta$ gives
 
-$$
+Equation (13)
+
+```math
 \ddot x=
 \frac{u+mL\sin\theta\,\dot\theta^2-mg\sin\theta\cos\theta}
-{M+m\sin^2\theta},\tag{13}
-$$
+{M+m\sin^2\theta},
+```
 
-$$
-\ddot\theta=\frac{g\sin\theta-\ddot x\cos\theta}{L}.\tag{14}
-$$
+Equation (14)
+
+```math
+\ddot\theta=\frac{g\sin\theta-\ddot x\cos\theta}{L}.
+```
 
 ## 10. Linearization about the upright equilibrium
 
 The equilibrium used for design is $\theta=0$, with all velocities and the applied force zero. We linearize about small angle and angular-velocity perturbations:
 
-$$
+```math
 \sin\theta\approx\theta,\qquad\cos\theta\approx1.
-$$
+```
 
 The term $\sin\theta\,\dot\theta^2$ is higher order in these perturbations and is omitted. Equations (9) and (11) reduce to
 
-$$
-(M+m)\ddot x+mL\ddot\theta=u,\tag{15}
-$$
+Equation (15)
 
-$$
-\ddot x+L\ddot\theta=g\theta.\tag{16}
-$$
+```math
+(M+m)\ddot x+mL\ddot\theta=u,
+```
+
+Equation (16)
+
+```math
+\ddot x+L\ddot\theta=g\theta.
+```
 
 From equation (16), $L\ddot\theta=g\theta-\ddot x$. Substitution into equation (15) gives
 
-$$
+```math
 (M+m)\ddot x+m(g\theta-\ddot x)=u,
-$$
+```
 
-$$
+```math
 M\ddot x+mg\theta=u.
-$$
+```
 
 Therefore,
 
-$$
-\ddot x=\frac{u-mg\theta}{M}.\tag{17}
-$$
+Equation (17)
+
+```math
+\ddot x=\frac{u-mg\theta}{M}.
+```
 
 Substitute this result back into equation (16):
 
-$$
+```math
 L\ddot\theta=g\theta-\frac{u-mg\theta}{M}.
-$$
+```
 
 Multiplying by $M$ and collecting terms yields
 
-$$
-ML\ddot\theta=(M+m)g\theta-u.\tag{18}
-$$
+Equation (18)
+
+```math
+ML\ddot\theta=(M+m)g\theta-u.
+```
 
 Equations (17) and (18) are the linear design model. Equalities in the following linear analysis refer to this approximation.
 
@@ -350,22 +386,22 @@ Equations (17) and (18) are the linear design model. Equalities in the following
 
 With $u=0$, equation (18) becomes
 
-$$
+```math
 \ddot\theta=\alpha^2\theta,\qquad
 \alpha=\sqrt{\frac{(M+m)g}{ML}}.
-$$
+```
 
 Its general solution is
 
-$$
+```math
 \theta(t)=C_1e^{\alpha t}+C_2e^{-\alpha t}.
-$$
+```
 
 For an initial angle $\theta_0$ and zero initial angular velocity,
 
-$$
+```math
 \theta(t)=\theta_0\cosh(\alpha t).
-$$
+```
 
 The angle grows away from upright. Once it becomes large, the linear approximation no longer predicts the trajectory accurately. The no-control animation continues with the nonlinear equations.
 
@@ -373,15 +409,17 @@ The angle grows away from upright. Once it becomes large, the linear approximati
 
 The desired angle is $\theta_{\mathrm{ref}}=0$. Define the error as measured angle minus reference:
 
-$$
+```math
 e=\theta-\theta_{\mathrm{ref}}=\theta.
-$$
+```
 
 The control law is
 
-$$
-u=K_pe+K_d\dot e=K_p\theta+K_d\dot\theta.\tag{19}
-$$
+Equation (19)
+
+```math
+u=K_pe+K_d\dot e=K_p\theta+K_d\dot\theta.
+```
 
 A positive tilt produces a positive force contribution. Moving the pivot to the right can reduce a rightward tilt. Equation (18) confirms the sign: positive $u$ contributes negatively to $\ddot\theta$.
 
@@ -391,10 +429,12 @@ If the error were instead defined as reference minus measurement, $e_r=-\theta$,
 
 For zero initial conditions, the plant transfer function follows from equation (18):
 
-$$
+Equation (20)
+
+```math
 G_\theta(s)=\frac{\Theta(s)}{U(s)}
-=-\frac{1}{MLs^2-(M+m)g}.\tag{20}
-$$
+=-\frac{1}{MLs^2-(M+m)g}.
+```
 
 The PD transfer function for the error convention in equation (19) is $C(s)=K_p+K_ds$.
 
@@ -402,29 +442,35 @@ The PD transfer function for the error convention in equation (19) is $C(s)=K_p+
 
 Substitute the controller into equation (18):
 
-$$
+```math
 ML\ddot\theta=(M+m)g\theta-K_p\theta-K_d\dot\theta.
-$$
+```
 
 Moving all terms to the left gives
 
-$$
+Equation (21)
+
+```math
 ML\ddot\theta+K_d\dot\theta+
-[K_p-(M+m)g]\theta=0.\tag{21}
-$$
+[K_p-(M+m)g]\theta=0.
+```
 
 After division by $ML$,
 
-$$
+Equation (22)
+
+```math
 \ddot\theta+\frac{K_d}{ML}\dot\theta+
-\frac{K_p-(M+m)g}{ML}\theta=0.\tag{22}
-$$
+\frac{K_p-(M+m)g}{ML}\theta=0.
+```
 
 A real second-order polynomial with a positive leading coefficient has both roots in the open left half-plane when the other two coefficients are positive. Thus the linear angle dynamics are asymptotically stable if and only if
 
-$$
-K_d>0,\qquad K_p>(M+m)g.\tag{23}
-$$
+Equation (23)
+
+```math
+K_d>0,\qquad K_p>(M+m)g.
+```
 
 The proportional gain must exceed the destabilizing gravity coefficient. Positive derivative gain then supplies damping. With proportional control alone and $K_p>(M+m)g$, the ideal angle model has imaginary poles and sustained oscillation.
 
@@ -432,34 +478,38 @@ The proportional gain must exceed the destabilizing gravity coefficient. Positiv
 
 Use the standard form
 
-$$
+```math
 \ddot\theta+2\zeta\omega_n\dot\theta+\omega_n^2\theta=0,
-$$
+```
 
 where $\omega_n$ is the natural frequency and $\zeta$ is the damping ratio. Matching coefficients with equation (22) gives
 
-$$
+Equation (24)
+
+```math
 K_d=2\zeta\omega_nML,\qquad
-K_p=(M+m)g+ML\omega_n^2.\tag{24}
-$$
+K_p=(M+m)g+ML\omega_n^2.
+```
 
 For the example, choose $\zeta=1$ and $\omega_n=4\ \mathrm{rad/s}$. These are design choices. Critical damping gives a nonoscillatory angle response for the stated initial conditions.
 
 Since $ML=0.5$ and $(M+m)g=11.772$,
 
-$$
+```math
 K_p=11.772+0.5(4^2)=19.772\ \mathrm{N/rad},
-$$
+```
 
-$$
+```math
 K_d=2(1)(4)(0.5)=4\ \mathrm{N\,s/rad}.
-$$
+```
 
 The implemented controller is
 
-$$
-u=19.772\theta+4\dot\theta.\tag{25}
-$$
+Equation (25)
+
+```math
+u=19.772\theta+4\dot\theta.
+```
 
 Larger frequency choices generally demand more force. The present ideal actuator has no force limit, so this example does not determine whether a particular motor can deliver the command.
 
@@ -467,37 +517,43 @@ Larger frequency choices generally demand more force. The present ideal actuator
 
 Substituting the gains into equation (21),
 
-$$
+```math
 0.5\ddot\theta+4\dot\theta+8\theta=0,
-$$
+```
 
 or
 
-$$
-\ddot\theta+8\dot\theta+16\theta=0.\tag{26}
-$$
+Equation (26)
+
+```math
+\ddot\theta+8\dot\theta+16\theta=0.
+```
 
 The characteristic equation is $(s+4)^2=0$. A repeated pole gives
 
-$$
+```math
 \theta(t)=(A+Bt)e^{-4t}.
-$$
+```
 
 The initial angle sets $A=\theta_0=0.05$. Differentiation gives
 
-$$
+```math
 \dot\theta(t)=[B-4(A+Bt)]e^{-4t}.
-$$
+```
 
 Since $\dot\theta(0)=0$, $B=4A=0.2$. Hence
 
-$$
-\theta(t)=0.05(1+4t)e^{-4t},\tag{27}
-$$
+Equation (27)
 
-$$
-\dot\theta(t)=-0.8te^{-4t}.\tag{28}
-$$
+```math
+\theta(t)=0.05(1+4t)e^{-4t},
+```
+
+Equation (28)
+
+```math
+\dot\theta(t)=-0.8te^{-4t}.
+```
 
 Both approach zero. The angle predictions are approximately $2.86^\circ$ initially, $1.16^\circ$ at 0.5 s, $0.262^\circ$ at 1 s, and $0.00865^\circ$ at 2 s.
 
@@ -505,31 +561,33 @@ Both approach zero. The angle predictions are approximately $2.86^\circ$ initial
 
 Substitute equations (27) and (28) into the PD law:
 
-$$
+```math
 u(t)=19.772[0.05(1+4t)e^{-4t}]+4[-0.8te^{-4t}].
-$$
+```
 
 This simplifies to
 
-$$
-u(t)=(0.9886+0.7544t)e^{-4t}\ \mathrm N.\tag{29}
-$$
+Equation (29)
+
+```math
+u(t)=(0.9886+0.7544t)e^{-4t}\ \mathrm N.
+```
 
 Initially $u(0)=0.9886\ \mathrm N$. As the angle settles, the command approaches zero.
 
 The linear cart model predicts
 
-$$
+```math
 \ddot x(0)=\frac{0.9886-(0.2)(9.81)(0.05)}1
 =0.8905\ \mathrm{m/s^2}.
-$$
+```
 
 The initial angular acceleration is
 
-$$
+```math
 \ddot\theta(0)=\frac{11.772(0.05)-0.9886}{0.5}
 =-0.8\ \mathrm{rad/s^2}.
-$$
+```
 
 The cart starts accelerating right while the pendulum receives angular acceleration toward upright. A negative angular acceleration does not always mean a negative angular velocity; for other initial conditions it may first slow a rightward fall. The nonlinear initial accelerations differ slightly from these linear values.
 
@@ -537,59 +595,65 @@ The cart starts accelerating right while the pendulum receives angular accelerat
 
 The linear kinematic-dynamic relation in equation (16) is
 
-$$
+```math
 \ddot x+L\ddot\theta=g\theta.
-$$
+```
 
 Integrate from 0 to $t$:
 
-$$
+```math
 \dot x(t)-\dot x(0)+L[\dot\theta(t)-\dot\theta(0)]
 =g\int_0^t\theta(\tau)\,d\tau.
-$$
+```
 
 Both initial velocities are zero, so
 
-$$
-\dot x(t)=g\int_0^t\theta(\tau)\,d\tau-L\dot\theta(t).\tag{30}
-$$
+Equation (30)
+
+```math
+\dot x(t)=g\int_0^t\theta(\tau)\,d\tau-L\dot\theta(t).
+```
 
 Write the critical response as $\theta(t)=\theta_0(1+at)e^{-at}$ with $a=4\ \mathrm{s^{-1}}$. The required integral is
 
-$$
+```math
 \int_0^t\theta(\tau)\,d\tau
 =\theta_0\left[\int_0^t e^{-a\tau}\,d\tau
 +a\int_0^t\tau e^{-a\tau}\,d\tau\right].
-$$
+```
 
 The first integral is $(1-e^{-at})/a$. Integration by parts gives
 
-$$
+```math
 \int_0^t\tau e^{-a\tau}\,d\tau
 =\frac{1-(1+at)e^{-at}}{a^2}.
-$$
+```
 
 Combining the results,
 
-$$
+```math
 \int_0^t\theta(\tau)\,d\tau
 =\frac{\theta_0}{a}[2-(at+2)e^{-at}].
-$$
+```
 
 Since $\dot\theta=-\theta_0a^2te^{-at}$, equation (30) becomes
 
-$$
+Equation (31)
+
+```math
 \dot x(t)=\frac{g\theta_0}{a}[2-(at+2)e^{-at}]
-+L\theta_0a^2te^{-at}.\tag{31}
-$$
++L\theta_0a^2te^{-at}.
+```
 
 The exponential terms vanish at long times. Therefore,
 
-$$
+Equation (32)
+
+```math
 \dot x(\infty)=\frac{2g\theta_0}{a}
 =\frac{2(9.81)(0.05)}4
-=0.24525\ \mathrm{m/s}.\tag{32}
-$$
+=0.24525\ \mathrm{m/s}.
+```
 
 The cart retains this velocity even though the angle and force approach zero. With no friction and no horizontal force, Newton's law gives zero acceleration, which allows a constant nonzero velocity.
 
@@ -597,34 +661,38 @@ The cart retains this velocity even though the angle and force approach zero. Wi
 
 Integrate equation (31) with $x(0)=0$. The two useful integrals are
 
-$$
+```math
 \int_0^t(a\tau+2)e^{-a\tau}\,d\tau
 =\frac{3-(at+3)e^{-at}}a,
-$$
+```
 
-$$
+```math
 \int_0^t\tau e^{-a\tau}\,d\tau
 =\frac{1-(1+at)e^{-at}}{a^2}.
-$$
+```
 
 They give
 
-$$
+Equation (33)
+
+```math
 x(t)=\frac{g\theta_0}{a^2}[2at-3+(at+3)e^{-at}]
-+L\theta_0[1-(1+at)e^{-at}].\tag{33}
-$$
++L\theta_0[1-(1+at)e^{-at}].
+```
 
 After the transient,
 
-$$
+```math
 x(t)\sim\frac{2g\theta_0}{a}t-\frac{3g\theta_0}{a^2}+L\theta_0.
-$$
+```
 
 Numerically,
 
-$$
-x(t)\sim0.24525t-0.06696875\ \mathrm m.\tag{34}
-$$
+Equation (34)
+
+```math
+x(t)\sim0.24525t-0.06696875\ \mathrm m.
+```
 
 The linear prediction at 6 s is about $1.40453\ \mathrm m$. The position does not converge to a finite target in this example.
 
@@ -632,37 +700,39 @@ The linear prediction at 6 s is about $1.40453\ \mathrm m$. The position does no
 
 The drift result is not limited to the critical-damping choice. Let
 
-$$
+```math
 k=K_p-(M+m)g>0.
-$$
+```
 
 Integrate the stable angle equation $ML\ddot\theta+K_d\dot\theta+k\theta=0$ from 0 to infinity:
 
-$$
+```math
 ML[\dot\theta(\infty)-\dot\theta(0)]
 +K_d[\theta(\infty)-\theta(0)]
 +k\int_0^\infty\theta\,dt=0.
-$$
+```
 
 With $\theta(\infty)=\dot\theta(\infty)=0$,
 
-$$
+```math
 \int_0^\infty\theta\,dt
 =\frac{ML\dot\theta(0)+K_d\theta(0)}k.
-$$
+```
 
 The integrated cart relation then gives
 
-$$
+Equation (35)
+
+```math
 \dot x(\infty)=\dot x(0)+L\dot\theta(0)
-+g\frac{ML\dot\theta(0)+K_d\theta(0)}{K_p-(M+m)g}.\tag{35}
-$$
++g\frac{ML\dot\theta(0)+K_d\theta(0)}{K_p-(M+m)g}.
+```
 
 For the zero initial velocities used here,
 
-$$
+```math
 \dot x(\infty)=\frac{gK_d\theta_0}{K_p-(M+m)g}.
-$$
+```
 
 This equals 0.24525 m/s for the selected gains. Special initial conditions can yield zero residual velocity, but angle feedback alone does not guarantee either a stopped cart or a return to a chosen position.
 
@@ -670,21 +740,25 @@ This equals 0.24525 m/s for the selected gains. Special initial conditions can y
 
 Define $X=[x,\dot x,\theta,\dot\theta]^T$. Substitution of the angle PD law into the linear plant gives
 
-$$
+Equation (36)
+
+```math
 \dot X=
 \begin{bmatrix}
 0&1&0&0\\
 0&0&(K_p-mg)/M&K_d/M\\
 0&0&0&1\\
 0&0&-k/(ML)&-K_d/(ML)
-\end{bmatrix}X.\tag{36}
-$$
+\end{bmatrix}X.
+```
 
 The matrix is block upper triangular. Its characteristic equation, apart from a positive constant factor, is
 
-$$
-s^2[MLs^2+K_ds+K_p-(M+m)g]=0.\tag{37}
-$$
+Equation (37)
+
+```math
+s^2[MLs^2+K_ds+K_p-(M+m)g]=0.
+```
 
 For the selected gains the poles are $0,0,-4,-4$. The angle poles decay, while the zero-pole cart block permits $x(t)=C_1+C_2t$ when the pendulum is exactly upright. Arbitrarily small initial cart velocity can therefore produce unbounded position drift.
 
@@ -694,9 +768,9 @@ The full origin is not asymptotically stable. Angle-only PD also gives no guaran
 
 The nonlinear simulation state is $z=[x,v,\theta,\omega]^T$, where $v=\dot x$ and $\omega=\dot\theta$. Each derivative evaluation calculates the control force, solves equation (12), and returns
 
-$$
+```math
 \dot z=[v,\ddot x,\omega,\ddot\theta]^T.
-$$
+```
 
 The following script can be saved as `angle_pd_minimal.m` and run in MATLAB. The local function is placed at the end of the script. The masses, gains and initial state match the animation.
 

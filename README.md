@@ -22,17 +22,25 @@ The middle panel isolates the rod and bob together. H and V act at the pin P; mg
 
 Because the rod is massless, it transmits the pin force to the bob. In the ground-fixed frame:
 
-$$
-u-H=M\ddot x,\qquad H=m\ddot x_b,\qquad V-mg=m\ddot y_b.
-$$
+Equation (1)
+
+```math
+u-H=M\ddot x.
+```
+
+For the bob:
+
+```math
+H=m\ddot x_b,\qquad V-mg=m\ddot y_b.
+```
 
 The force transmitted by the massless rod acts along it:
 
-$$
+```math
 H\cos\theta=V\sin\theta.
-$$
+```
 
-[Download the vector FBD](cart_pendulum_fbd.pdf). Geometry and the point-mass assumption were checked against [Green, sections 2 and 3](https://sharpneat.sourceforge.io/research/cart-pole/cart-pole-equations.html); symbols follow this project.
+[Download the vector FBD](cart_pendulum_fbd.pdf). For the point-mass model and geometry, see [Green, sections 2 and 3](https://sharpneat.sourceforge.io/research/cart-pole/cart-pole-equations.html); symbols follow this project.
 
 ## Solution
 
@@ -42,49 +50,53 @@ Rightward cart motion, rightward force and clockwise tilt from the upward vertic
 
 The following approximations apply near upright, when the angle and angular velocity are small. Angles must be in radians:
 
-$$
+```math
 \sin\theta\approx\theta,\qquad\cos\theta\approx1.
-$$
+```
 
-### Horizontal acceleration of the bob
+#### Horizontal acceleration of the bob
 
 The bob's horizontal position is
 
-$$
+```math
 x_b=x+L\sin\theta\approx x+L\theta.
-$$
+```
 
 Differentiate twice:
 
-$$
+```math
 \ddot x_b\approx\ddot x+L\ddot\theta.
-$$
+```
 
-The bob moves because the cart moves and because the rod rotates. Applying $F=ma$ horizontally gives the linear model
+Horizontal force balance gives
 
-$$
-H=m(\ddot x+L\ddot\theta). \tag{2}
-$$
+Equation (2)
 
-### Relating the rod force to the angle
+```math
+H=m(\ddot x+L\ddot\theta).
+```
+
+#### Relating the rod force to the angle
 
 For a small motion near upright, the vertical acceleration is negligible to first order. The upward rod-force component therefore approximately balances gravity:
 
-$$
+```math
 V\approx mg.
-$$
+```
 
 The rod force acts along the rod. Its horizontal and vertical components satisfy
 
-$$
+```math
 \frac HV=\tan\theta\approx\theta.
-$$
+```
 
 Therefore, in the linear model,
 
-$$
-H=mg\theta. \tag{3}
-$$
+Equation (3)
+
+```math
+H=mg\theta.
+```
 
 This relation is a small-angle approximation, not an exact equation for a falling pendulum at a large angle.
 
@@ -92,45 +104,49 @@ This relation is a small-angle approximation, not an exact equation for a fallin
 
 Substitute equation (3) into the cart equation (1):
 
-$$
+```math
 u-mg\theta=M\ddot x.
-$$
+```
 
 Hence,
 
-$$
-\boxed{\ddot x=\frac{u-mg\theta}{M}}. \tag{4}
-$$
+Equation (4)
+
+```math
+\boxed{\ddot x=\frac{u-mg\theta}{M}}.
+```
 
 Now equate the two expressions for $H$ from equations (2) and (3):
 
-$$
+```math
 m(\ddot x+L\ddot\theta)=mg\theta.
-$$
+```
 
 Cancel $m$ and rearrange:
 
-$$
+```math
 L\ddot\theta=g\theta-\ddot x.
-$$
+```
 
 Insert equation (4):
 
-$$
+```math
 L\ddot\theta=g\theta-\frac{u-mg\theta}{M}.
-$$
+```
 
 Multiply by $M$:
 
-$$
+```math
 ML\ddot\theta=Mg\theta-u+mg\theta.
-$$
+```
 
 Combining the gravity terms gives
 
-$$
-\boxed{ML\ddot\theta=(M+m)g\theta-u}. \tag{5}
-$$
+Equation (5)
+
+```math
+\boxed{ML\ddot\theta=(M+m)g\theta-u}.
+```
 
 The gravity term increases a positive tilt. A positive cart force contributes angular acceleration in the opposite direction.
 
@@ -138,11 +154,11 @@ Without control, $u=0$, so a positive tilt produces positive angular acceleratio
 
 ### 3. Adding the PD controller
 
-We choose
+The control law is
 
-$$
+```math
 \boxed{u=K_p\theta+K_d\dot\theta}.
-$$
+```
 
 $K_p\theta$ responds to how far the pendulum has tilted. $K_d\dot\theta$ responds to how quickly it is rotating and provides damping when the gain is chosen correctly.
 
@@ -153,109 +169,111 @@ For the same positive angle:
 
 Substitute the controller into equation (5):
 
-$$
+```math
 ML\ddot\theta=(M+m)g\theta-K_p\theta-K_d\dot\theta.
-$$
+```
 
 Move the terms to the left:
 
-$$
+Equation (6)
+
+```math
 \boxed{ML\ddot\theta+K_d\dot\theta+
-[K_p-(M+m)g]\theta=0}. \tag{6}
-$$
+[K_p-(M+m)g]\theta=0}.
+```
 
 For the linear angle model to settle, we need
 
-$$
+```math
 K_p>(M+m)g,\qquad K_d>0.
-$$
+```
 
 ### 4. Choosing the gains
 
 A standard equation for a damped response is
 
-$$
+```math
 \ddot\theta+2\zeta\omega_n\dot\theta+\omega_n^2\theta=0.
-$$
+```
 
 $\omega_n$ sets the nominal response speed. $\zeta$ controls damping. We choose $\zeta=1$ for a critically damped angle response.
 
 Divide equation (6) by $ML$ and match its coefficients with this standard equation:
 
-$$
+```math
 \boxed{K_p=(M+m)g+ML\omega_n^2},
-$$
+```
 
-$$
+```math
 \boxed{K_d=2\zeta\omega_nML}.
-$$
+```
 
 Use the example values
 
-$$
+```math
 M=1\ \mathrm{kg},\quad m=0.2\ \mathrm{kg},\quad
 L=0.5\ \mathrm m,\quad g=9.81\ \mathrm{m/s^2}.
-$$
+```
 
 Choose $\omega_n=4\ \mathrm{rad/s}$ and $\zeta=1$. Then
 
-$$
+```math
 K_p=1.2(9.81)+0.5(4^2)=19.772\ \mathrm{N/rad},
-$$
+```
 
-$$
+```math
 K_d=2(1)(4)(0.5)=4\ \mathrm{N\,s/rad}.
-$$
+```
 
-Our controller is
+The resulting controller is
 
-$$
+```math
 \boxed{u=19.772\theta+4\dot\theta}.
-$$
+```
 
 ### 5. A numerical example
 
 Suppose the pendulum starts at
 
-$$
+```math
 \theta(0)=0.05\ \mathrm{rad}\approx2.86^\circ,
 \qquad\dot\theta(0)=0.
-$$
+```
 
 The cart also starts at rest at $x=0$.
 
 The initial force is
 
-$$
+```math
 u(0)=19.772(0.05)+4(0)=0.9886\ \mathrm N.
-$$
+```
 
 The linear angle equation predicts
 
-$$
+```math
 \ddot\theta(0)
 =\frac{11.772(0.05)-0.9886}{0.5}
 =-0.8\ \mathrm{rad/s^2}.
-$$
+```
 
 The angular acceleration points toward upright. The cart initially accelerates to the right:
 
-$$
+```math
 \ddot x(0)=\frac{0.9886-0.2(9.81)(0.05)}1
 =0.8905\ \mathrm{m/s^2}.
-$$
+```
 
 With these gains, equation (6) becomes
 
-$$
+```math
 \ddot\theta+8\dot\theta+16\theta=0.
-$$
+```
 
-For the stated initial conditions, its known solution is
+For the stated initial conditions, the solution is
 
-$$
+```math
 \boxed{\theta(t)=0.05(1+4t)e^{-4t}}.
-$$
+```
 
 The exponential term decreases with time, bringing the angle toward zero.
 
@@ -272,37 +290,37 @@ These values come from the small-angle model.
 
 When the pendulum settles,
 
-$$
+```math
 \theta\to0,\qquad\dot\theta\to0,
-$$
+```
 
 so the PD command approaches zero. Equation (4) then gives $\ddot x\to0$.
 
 Zero acceleration allows a constant velocity. The controller has already accelerated the cart, and there is no friction or cart-velocity feedback to stop it.
 
-We can estimate that remaining velocity from
+The remaining velocity follows from
 
-$$
+```math
 \ddot x+L\ddot\theta=g\theta.
-$$
+```
 
 Integrating once, with both initial velocities zero, gives
 
-$$
+```math
 \dot x(t)=g\int_0^t\theta(\tau)\,d\tau-L\dot\theta(t).
-$$
+```
 
-At long times, $\dot\theta\to0$. For our angle solution, the standard integral evaluates to
+At long times, $\dot\theta\to0$. Integrating the angle response gives
 
-$$
+```math
 \int_0^\infty0.05(1+4t)e^{-4t}\,dt=0.025\ \mathrm{rad\,s}.
-$$
+```
 
 Therefore,
 
-$$
+```math
 \boxed{\dot x(\infty)=9.81(0.025)=0.24525\ \mathrm{m/s}}.
-$$
+```
 
 The pendulum becomes upright while the cart continues at about 24.5 cm/s. Other gains or initial conditions can produce direction changes, but angle-only PD does not guarantee a return to the starting position.
 
@@ -329,7 +347,7 @@ At 6 s, the nonlinear simulation gives an angle close to zero, cart position **1
 
 | File | Purpose |
 |---|---|
-| [ANGLE_ONLY_PD_SIMPLE.md](ANGLE_ONLY_PD_SIMPLE.md) | Easy derivation from FBD through the numerical example |
+| [ANGLE_ONLY_PD_SIMPLE.md](ANGLE_ONLY_PD_SIMPLE.md) | FBD derivation and numerical example |
 | [ANGLE_ONLY_PD_COMPLETE.md](ANGLE_ONLY_PD_COMPLETE.md) | Full derivation and standalone MATLAB example |
 | [pendulum_angle_only.m](pendulum_angle_only.m) | Main no-control versus angle-only PD simulation |
 | [cart_pendulum_fbd.m](cart_pendulum_fbd.m) | Rebuild the FBD PNG and vector PDF |

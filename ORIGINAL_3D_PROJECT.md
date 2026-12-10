@@ -49,7 +49,3 @@ The Routh conditions are positive coefficients and `Kd*(Kp-(M+m)*g) > M*L*Ki`. T
 ## Interpretation and limitations
 
 Angle PID does not regulate cart position or guarantee that cart velocity becomes zero. A balanced pendulum may ride on a moving cart. This behavior is part of the demonstration. The experiment starts near upright; it does not implement swing-up. Force saturation is included, but sensor noise, motor electrical dynamics, rail collisions and derivative filtering are not yet modeled. Increasing initial tilt may cause failure.
-
-## Development status
-
-The first runnable milestone contains nonlinear open-loop/PID comparison, 3D rendering, replay, saved data and video. The broader planned academic package—interactive tuning, cascaded position control, disturbance sweeps, robustness tables, and a full experiment report—requires subsequent implementation and validation.
